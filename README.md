@@ -12,7 +12,7 @@ The repository now contains a small ES-module foundation and adapters for the ex
 - src/core/EventBus.js — event dispatcher with unsubscribe and once support.
 - src/core/LegacyBridge.js — explicit access to legacy globals.
 - src/input/KeyMap.js — adapter around platform-specific KeyDefine.
-- src/index.js — public exports.
+- src/core/Engine.js — service orchestration, lifecycle events, and explicit legacy attachment.\n- src/compat/LegacyEngineLoader.js — deduplicating classic-script loader.\n- src/game/SceneController.js — compatibility adapter for existing scene state.\n- src/index.js — public exports.
 
 ## Integration
 
