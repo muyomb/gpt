@@ -1,0 +1,25 @@
+# Architecture and migration plan
+
+The legacy engine is a tightly coupled browser script. This repository starts with a compatibility-first ES-module layer rather than rewriting globals blindly.
+
+## Current status
+
+The original source, GTD.min_20251002_1000.js, is approximately 8.26 MB. A full behaviour-preserving rewrite has not yet been completed or regression-verified. Keep the legacy bundle loaded as a classic script while migrating.
+
+## Modules
+
+- src/core/Registry.js: Map-backed keyed registry.
+- src/core/EventBus.js: synchronous event dispatcher with unsubscribe and once support.
+- src/core/LegacyBridge.js: explicit access to legacy globals.
+- src/input/KeyMap.js: adapter around platform-specific KeyDefine.
+- src/index.js: public exports.
+
+## Integration
+
+Load the legacy bundle first as a classic script, then import src/index.js from a module. The adapters do not initialize the game, change platform selection, or overwrite globals.
+
+## Migration rules
+
+Preserve legacy names and behaviour. Do not change timing, rendering order, storage keys, event names, or platform branches without regression tests. Migrate one subsystem at a time. A smaller file is not evidence of equivalent behaviour; size reduction is accepted only after tests pass.
+
+Verify input, scene transitions, UI, storage, timers, animation, and network behaviour on every supported target before removing legacy code.
